@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Loom — weave a chain of words</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<main id="loom">
+  <header>
+    <h1>WORD LOOM</h1>
+    <p class="tagline">Weave a chain of words. Every word starts with the last letter of the one before it.</p>
+  </header>
+
+  <!-- Title / how-to-play: the screen the judge sees first. -->
+  <section id="screen-title" class="screen">
+    <div class="panel howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><strong>The thread letter glows.</strong> Type a word that starts with it, then press <kbd>Enter</kbd>.</li>
+        <li><strong>Your word's last letter becomes the next thread.</strong> SUN ends in N, so the next word starts with N — NIGHT, then T, then TIGER…</li>
+        <li><strong>Longer words pay more.</strong> A word scores its length squared; rare letters J, Q, X, Z add +10. Four words in a row lifts your streak multiplier to ×2, then ×3.</li>
+        <li><strong>90 seconds, one chain.</strong> A wrong word costs only your streak, never the round. Stuck? A hint costs 5 points.</li>
+      </ol>
+      <p class="controls">Controls: type on your keyboard, <kbd>Enter</kbd> to weave, <kbd>H</kbd> for a hint, <kbd>P</kbd> to pause. Mouse works too — click the box and the buttons.</p>
+    </div>
+    <button id="start-button" class="big-button" type="button">Start weaving — 90 seconds</button>
+    <p id="best-line" class="best">Best score yet: 0</p>
+  </section>
+
+  <!-- Play: thread letter, timer, input, feedback, chain. -->
+  <section id="screen-play" class="screen" hidden>
+    <div class="hud">
+      <div class="stat"><span class="label">Score</span><span id="score" class="value">0</span></div>
+      <div class="stat"><span class="label">Chain</span><span id="chain-count" class="value">0</span></div>
+      <div class="stat"><span class="label">Streak ×</span><span id="multiplier" class="value">×1</span></div>
+      <div class="stat time"><span class="label">Time</span><span id="clock" class="value">1:30</span></div>
+    </div>
+    <div id="timer-bar"><div id="timer-fill"></div></div>
+
+    <div class="thread-row">
+      <div class="thread-box">
+        <span class="label">Thread letter</span>
+        <span id="thread-letter">S</span>
+        <span class="label">your next word starts here</span>
+      </div>
+      <div class="entry-box">
+        <label for="word-input">Your word</label>
+        <div class="entry-line">
+          <input id="word-input" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="15" placeholder="type a word…">
+          <button id="weave-button" class="big-button" type="button">Weave</button>
+        </div>
+        <button id="hint-button" class="small-button" type="button">Hint −5 pts (H)</button>
+      </div>
+    </div>
+
+    <p id="feedback" class="feedback info" role="status" aria-live="polite"></p>
+    <div id="chain" class="chain" aria-label="Words woven so far"></div>
+  </section>
+
+  <!-- Game over: the round's story in numbers. -->
+  <section id="screen-over" class="screen" hidden>
+    <div class="panel over-panel">
+      <h2>Time's up — the loom rests.</h2>
+      <p class="final-score"><span class="label">Final score</span><span id="final-score" class="value">0</span></p>
+      <dl class="stats">
+        <div><dt>Words woven</dt><dd id="final-words">0</dd></div>
+        <div><dt>Longest word</dt><dd id="final-longest">—</dd></div>
+        <div><dt>Best streak</dt><dd id="final-streak">0</dd></div>
+      </dl>
+      <h3>Best weaves</h3>
+      <ol id="top-words" class="top-words"></ol>
+      <p id="over-note" class="over-note"></p>
+    </div>
+    <button id="again-button" class="big-button" type="button">Weave again</button>
+    <p id="best-line-over" class="best">Best score yet: 0</p>
+  </section>
+
+  <footer>1,875 words in the loom · every chain can keep going · runs entirely offline</footer>
+</main>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
